@@ -242,7 +242,7 @@
         .video-modal-content {
             position: relative;
             width: 100%;
-            max-width: 900px;
+            max-width: 560px;
             background: var(--card-bg);
             border-radius: 16px;
             padding: 20px;
@@ -271,13 +271,16 @@
             background: rgba(255, 255, 255, 0.2);
         }
 
+        /* Ролик вертикальный (9:16), поэтому окно подстраивается под него */
         .video-wrap {
             position: relative;
-            width: 100%;
-            padding-top: 56.25%;
-            height: 0;
+            width: min(100%, 40.5vh); /* 9:16 при высоте 72vh */
+            max-height: 72vh;
+            aspect-ratio: 9 / 16;
+            margin: 0 auto;
             overflow: hidden;
             border-radius: 10px;
+            background: #000;
         }
 
         .video-wrap iframe {
@@ -444,19 +447,19 @@
                 <!-- Видео Google Drive подставляется скриптом при открытии окна -->
             </div>
             <p class="video-fallback">
-                Видео не загрузилось?
-                <a id="videoDirectLink" href="https://drive.google.com/file/d/1TDHncFkiv3JGv60K1SERcaZUU35oBYdU/view" target="_blank" rel="noopener">Открыть в новом окне</a>
+                Видео не запустилось?
+                <a id="videoDirectLink" href="https://vkvideo.ru/video-239385546_456239017?list=ln-C4e0mEHkyP7ZLMT27X" target="_blank" rel="noopener">Открыть в VK Видео</a>
             </p>
         </div>
     </div>
 
     <script>
-        // Одна точка правды: меняешь ID — меняются обе ссылки
-        const VIDEO_ID = '1TDHncFkiv3JGv60K1SERcaZUU35oBYdU';
-        const VIDEO_PREVIEW_URL = 'https://drive.google.com/file/d/' + VIDEO_ID + '/preview';
-        const VIDEO_VIEW_URL = 'https://drive.google.com/file/d/' + VIDEO_ID + '/view';
+        // VK Видео. Если ролик перезальют — меняй только этот адрес
+        // (взять его в VK: Поделиться → Экспортировать).
+        const VIDEO_EMBED_URL = 'https://vkvideo.ru/video_ext.php?oid=-239385546&id=456239017&hash=d29c731812ebdb2c';
+        const VIDEO_PAGE_URL = 'https://vkvideo.ru/video-239385546_456239017?list=ln-C4e0mEHkyP7ZLMT27X';
 
-        document.getElementById('videoDirectLink').href = VIDEO_VIEW_URL;
+        document.getElementById('videoDirectLink').href = VIDEO_PAGE_URL;
 
         function openVideoModal() {
             const modal = document.getElementById('videoModal');
@@ -466,7 +469,7 @@
             document.body.style.overflow = 'hidden';
 
             // Заставляем браузер посчитать размеры контейнера до вставки iframe.
-            // Иначе плеер Drive иногда инициализируется в 0×0 и остаётся чёрным.
+            // Иначе плеер иногда инициализируется в 0×0 и остаётся чёрным.
             void wrap.offsetHeight;
 
             // iframe создаётся заново при каждом открытии. Это надёжнее, чем
@@ -475,10 +478,10 @@
             const frame = document.createElement('iframe');
             frame.id = 'vkVideoFrame';
             frame.title = 'Видеоинструкция';
-            frame.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
+            frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write');
             frame.setAttribute('allowfullscreen', '');
             frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-            frame.src = VIDEO_PREVIEW_URL;
+            frame.src = VIDEO_EMBED_URL;
             wrap.appendChild(frame);
         }
 

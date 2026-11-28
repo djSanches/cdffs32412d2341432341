@@ -289,6 +289,17 @@
             border: none;
         }
 
+        .video-fallback {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .video-fallback a {
+            color: var(--accent);
+        }
+
         /* Адаптивность для мобильных устройств (смартфоны) */
         @media (max-width: 768px) {
             .hero h1 { font-size: 36px; }
@@ -429,31 +440,59 @@
     <div class="video-modal-overlay" id="videoModal" onclick="closeVideoModalOnOverlay(event)">
         <div class="video-modal-content">
             <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Закрыть">&times;</button>
-            <div class="video-wrap">
-                <!--
-                    Видео Google Drive
-                -->
-                <iframe id="vkVideoFrame" src="" data-src="https://drive.google.com/file/d/1TDHncFkiv3JGv60K1SERcaZUU35oBYdU/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <div class="video-wrap" id="videoWrap">
+                <!-- Видео Google Drive подставляется скриптом при открытии окна -->
             </div>
+            <p class="video-fallback">
+                Видео не загрузилось?
+                <a id="videoDirectLink" href="https://drive.google.com/file/d/1TDHncFkiv3JGv60K1SERcaZUU35oBYdU/view" target="_blank" rel="noopener">Открыть в новом окне</a>
+            </p>
         </div>
     </div>
 
     <script>
+        // Одна точка правды: меняешь ID — меняются обе ссылки
+        const VIDEO_ID = '1TDHncFkiv3JGv60K1SERcaZUU35oBYdU';
+        const VIDEO_PREVIEW_URL = 'https://drive.google.com/file/d/' + VIDEO_ID + '/preview';
+        const VIDEO_VIEW_URL = 'https://drive.google.com/file/d/' + VIDEO_ID + '/view';
+
+        document.getElementById('videoDirectLink').href = VIDEO_VIEW_URL;
+
         function openVideoModal() {
             const modal = document.getElementById('videoModal');
-            const frame = document.getElementById('vkVideoFrame');
-            // Подставляем src только при открытии, чтобы видео не грузилось заранее
-            frame.src = frame.getAttribute('data-src');
+            const wrap = document.getElementById('videoWrap');
+
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
+
+            // Заставляем браузер посчитать размеры контейнера до вставки iframe.
+            // Иначе плеер Drive иногда инициализируется в 0×0 и остаётся чёрным.
+            void wrap.offsetHeight;
+
+            // iframe создаётся заново при каждом открытии. Это надёжнее, чем
+            // переиспользовать один и тот же элемент и менять ему src.
+            wrap.innerHTML = '';
+            const frame = document.createElement('iframe');
+            frame.id = 'vkVideoFrame';
+            frame.title = 'Видеоинструкция';
+            frame.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
+            frame.setAttribute('allowfullscreen', '');
+            frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            frame.src = VIDEO_PREVIEW_URL;
+            wrap.appendChild(frame);
         }
 
         function closeVideoModal() {
             const modal = document.getElementById('videoModal');
-            const frame = document.getElementById('vkVideoFrame');
+            if (!modal.classList.contains('active')) return;
+
             modal.classList.remove('active');
-            frame.src = ''; // останавливаем воспроизведение
             document.body.style.overflow = '';
+
+            // Убираем iframe целиком: src = '' заставлял браузер грузить
+            // внутрь фрейма саму страницу (рекурсивная загрузка).
+            const frame = document.getElementById('vkVideoFrame');
+            if (frame) frame.remove();
         }
 
         function closeVideoModalOnOverlay(event) {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Онлайн-кинотеатр — Блокпост</title>
-    <meta name="description" content="Онлайн-кинотеатр Блокпост: доступ ко всем фильмам и сериалам. Работает только через VPN Блокпост — вход с сайта kino.blockpost.site или из приложения на Android.">
+    <meta name="description" content="Онлайн-кинотеатр Блокпост: доступ ко всем фильмам и сериалам. Работает только через серверы Блокпост — вход с сайта kino.blockpost.site или из приложения на Android.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
         :root {
@@ -158,8 +158,8 @@
             color: var(--text-main);
         }
 
-        /* VPN gate — главный акцент страницы */
-        .vpn-gate {
+        /* Блок доступа — главный акцент страницы */
+        .gate {
             position: relative;
             background: radial-gradient(120% 140% at 50% 0%, rgba(245, 158, 11, 0.18), rgba(30, 41, 59, 0.6) 60%);
             border: 2px solid rgba(245, 158, 11, 0.55);
@@ -170,7 +170,7 @@
             overflow: hidden;
         }
 
-        .vpn-gate::after {
+        .gate::after {
             content: "";
             position: absolute;
             inset: 0;
@@ -178,13 +178,13 @@
             pointer-events: none;
         }
 
-        .vpn-gate .gate-icon {
+        .gate .gate-icon {
             font-size: 40px;
             line-height: 1;
             margin-bottom: 18px;
         }
 
-        .vpn-gate h2 {
+        .gate h2 {
             font-size: 40px;
             line-height: 1.15;
             letter-spacing: -0.01em;
@@ -195,14 +195,14 @@
             text-shadow: 0 0 40px rgba(245, 158, 11, 0.35);
         }
 
-        .vpn-gate p {
+        .gate p {
             font-size: 17px;
             color: #e2e8f0;
             max-width: 720px;
             margin: 0 auto;
         }
 
-        .vpn-gate p b {
+        .gate p b {
             color: #fff;
         }
 
@@ -418,7 +418,7 @@
                 width: 100%;
             }
 
-            .vpn-gate h2 {
+            .gate h2 {
                 font-size: 30px;
             }
         }
@@ -427,9 +427,9 @@
             .hero h1 { font-size: 32px; }
             .hero p { font-size: 17px; }
             .hero { padding: 40px 0 36px; }
-            .vpn-gate { padding: 32px 22px; margin-bottom: 50px; }
-            .vpn-gate h2 { font-size: 25px; }
-            .vpn-gate p { font-size: 15px; }
+            .gate { padding: 32px 22px; margin-bottom: 50px; }
+            .gate h2 { font-size: 25px; }
+            .gate p { font-size: 15px; }
             .gate-cta { width: 100%; font-size: 17px; padding: 14px 20px; }
             .step-block h3 { font-size: 20px; }
             .step-num { width: 38px; height: 38px; font-size: 16px; }
@@ -459,17 +459,17 @@
                 <p>Попробуйте наш онлайн-кинотеатр: <strong>доступ абсолютно ко всем фильмам и сериалам</strong> — премьеры, свежие сезоны, культовая классика и мировое кино без цензуры и региональных запретов.</p>
             </section>
 
-            <section class="vpn-gate">
+            <section class="gate">
                 <div class="gate-icon">🔒</div>
-                <h2>Доступ к кинотеатру только через наш VPN!</h2>
-                <p>Кинотека открывается исключительно внутри сети <b>Блокпост</b>. Если VPN не подключён, сайт кинотеатра и приложение не загрузят контент — сначала включите Блокпост, затем открывайте кино.</p>
-                <a href="https://cabinet.blockpost.site" class="btn gate-cta">Купить VPN</a>
+                <h2>Доступ к кинотеатру только через наши серверы!</h2>
+                <p>Кинотека открывается исключительно внутри сети <b>Блокпост</b>. Если сервер Блокпост не подключён, сайт кинотеатра и приложение не загрузят контент — сначала подключитесь к серверу, затем открывайте кино.</p>
+                <a href="https://cabinet.blockpost.site" class="btn gate-cta">Купить подписку</a>
             </section>
 
             <section class="steps-title">
                 <span class="eyebrow">3 шага</span>
                 <h2>Как начать смотреть</h2>
-                <p>Ничего настраивать дополнительно не нужно — достаточно подключённого VPN.</p>
+                <p>Ничего настраивать дополнительно не нужно — достаточно подключённого сервера Блокпост.</p>
             </section>
 
             <section class="step-block">
@@ -518,7 +518,7 @@
                     </div>
                     <p>Всё готово: кино запускается сразу, без рекламных пауз и ожидания. Приятного просмотра!</p>
                     <div class="tip-box">
-                        💡 <strong>Если видео не запускается</strong> — проверьте, что VPN Блокпост подключён, и попробуйте другой источник в том же окне (Phantom, затем остальные по списку).
+                        💡 <strong>Если видео не запускается</strong> — проверьте, что сервер Блокпост подключён, и попробуйте другой источник в том же окне (Phantom, затем остальные по списку).
                     </div>
                 </div>
             </section>

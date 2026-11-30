@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умный Wi-Fi роутер — Блокпост</title>
+    <meta name="description" content="Wi-Fi роутер Блокпост: включили в розетку — и всё работает. Заблокированные сайты открываются сами, банк и Госуслуги работают как обычно. Внутри уже есть онлайн-кинотеатр.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --accent: #10b981;
+            --yt: #ff0000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-color);
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-ghost {
+            display: inline-block;
+            background: transparent;
+            color: var(--text-main);
+            padding: 12px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: border-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-lg {
+            font-size: 20px;
+            padding: 16px 38px;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background: #0ea472;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0 0;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .breadcrumb a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            padding: 50px 0 60px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.12);
+            color: #60a5fa;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 7px 16px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .lead {
+            font-size: 21px;
+            color: var(--text-muted);
+            margin-bottom: 26px;
+            max-width: 560px;
+        }
+
+        .hero-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .hero-points li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 19px;
+            color: #e2e8f0;
+        }
+
+        .hero-points .mark {
+            flex-shrink: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .mini-icons {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .mini-icons svg {
+            display: block;
+            border-radius: 5px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .hero-visual {
+            background: radial-gradient(70% 70% at 50% 35%, rgba(59, 130, 246, 0.22), rgba(30, 41, 59, 0.2) 70%);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            border-radius: 28px;
+            padding: 26px;
+            position: relative;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            display: block;
+            filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.55));
+        }
+
+        .hero-note {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* Section */
+        .section {
+            padding: 20px 0 70px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 19px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* Use cases */
+        .use-cases {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .use-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .use-icon {
+            font-size: 46px;
+            line-height: 1;
+            margin-bottom: 14px;
+        }
+
+        .use-card h3 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .use-card p {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        /* Logos row */
+        .logos {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .logo-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 26px 16px 20px;
+            text-align: center;
+        }
+
+        .tile {
+            width: 96px;
+            height: 96px;
+            border-radius: 24px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .tile-yt {
+            background: #ffffff;
+            color: var(--yt);
+            font-size: 46px;
+        }
+
+        .tile-tg {
+            background: #ffffff;
+            padding: 8px;
+        }
+
+        .tile-tg svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .tile-gpt {
+            background: #10a37f;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .tile-kino {
+            background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+        }
+
+        .tile-more {
+            background: rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            font-size: 34px;
+        }
+
+        .logo-card span {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .step {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 30px 26px;
+            text-align: center;
+        }
+
+        .step-num {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            font-size: 26px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .step h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            color: var(--text-muted);
+            font-size: 17px;
+        }
+
+        /* Why */
+        .why {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .why-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .why-card .icon {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .why-card h3 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .why-card p {
+            font-size: 17px;
+            color: var(--text-muted);
+        }
+
+        /* Cinema */
+        .cinema {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 40px;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 26px;
+            padding: 36px 40px;
+        }
+
+        .cinema h2 {
+            font-size: 34px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .cinema p {
+            color: var(--text-muted);
+            font-size: 19px;
+            margin-bottom: 22px;
+        }
+
+        .cinema .shot {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 8px;
+        }
+
+        .cinema .shot img {
+            width: 100%;
+            display: block;
+            border-radius: 12px;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            background: radial-gradient(120% 140% at 50% 0%, rgba(59, 130, 246, 0.2), rgba(30, 41, 59, 0.5) 65%);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 26px;
+            padding: 54px 30px;
+            margin-bottom: 70px;
+        }
+
+        .cta h2 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: var(--text-muted);
+            font-size: 19px;
+            margin-bottom: 26px;
+        }
+
+        .cta .hero-actions {
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1000px) {
+            .use-cases,
+            .logos { grid-template-columns: repeat(2, 1fr); }
+            .why { grid-template-columns: 1fr; }
+            .steps { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 34px 0 40px;
+            }
+
+            .hero-visual { max-width: 420px; margin: 0 auto; width: 100%; }
+            .hero h1 { font-size: 36px; }
+            .hero .lead { font-size: 19px; }
+            .hero-points li { font-size: 17px; }
+            .cinema { grid-template-columns: 1fr; padding: 28px 24px; text-align: center; }
+            .cinema .shot { max-width: 300px; margin: 0 auto; }
+            .section-title h2 { font-size: 28px; }
+            .section-title p { font-size: 17px; }
+            .cta h2 { font-size: 26px; }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: row; align-items: center; }
+            header .btn { padding: 10px 16px; font-size: 15px; }
+            .hero-actions .btn,
+            .hero-actions .btn-ghost { width: 100%; text-align: center; }
+            .use-cases,
+            .logos { gap: 14px; }
+            .use-card { padding: 22px 16px; }
+            .use-icon { font-size: 38px; }
+            .use-card h3 { font-size: 18px; }
+            .tile { width: 76px; height: 76px; border-radius: 20px; }
+        }
+
+        @media (max-width: 600px) {
+            .use-cases { grid-template-columns: 1fr; }
+            .use-card { text-align: left; display: flex; gap: 16px; align-items: flex-start; padding: 18px; }
+            .use-icon { font-size: 34px; margin-bottom: 0; }
+            .use-card h3 { margin-bottom: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <a href="https://blockpost.site/" class="logo">
+                <span class="logo-icon"></span>
+                Блокпост
+            </a>
+            <a href="https://cabinet.blockpost.site" class="btn">Личный кабинет</a>
+        </header>
+
+        <main>
+            <p class="breadcrumb"><a href="https://blockpost.site/">Главная</a> &nbsp;/&nbsp; Роутер</p>
+
+            <section class="hero">
+                <div>
+                    <span class="eyebrow">Wi-Fi роутер Блокпост</span>
+                    <h1>Забудь про VPN дома.<br>Умный Wi-Fi роутер</h1>
+                    <p class="lead">Включили один раз — и забыли. Никаких программ и настроек.</p>
+
+                    <ul class="hero-points">
+                        <li><span class="mark">✓</span> Воткнули в розетку — и всё работает</li>
+                        <li><span class="mark">✓</span> <span>Видео и сайты, которые раньше не открывались
+                            <span class="mini-icons">
+                                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="1" y="4.6" width="22" height="14.8" rx="4.6" fill="#ff0000"/><path d="M10 8.7v6.6l5.7-3.3z" fill="#fff"/></svg>
+                                <svg viewBox="0 0 240 240" width="22" height="22" aria-hidden="true"><defs><linearGradient id="tgm" x1="0.667" y1="0.164" x2="0.417" y2="0.75"><stop offset="0" stop-color="#37aee2"/><stop offset="1" stop-color="#1e96c8"/></linearGradient></defs><circle cx="120" cy="120" r="120" fill="url(#tgm)"/><path fill="#c8daea" d="M98,175c-3.888,0-3.227-1.468-4.568-5.17L82,132.207 175,74"/><path fill="#a9c9dd" d="M98,175c3,0,4.325-1.372,6-3l16-15.558-19.958-12.035"/><path fill="#fff" d="M100.04,144.41l48.36,35.729c5.519,3.045,9.501,1.468,10.877,-5.123l19.664,-92.626c2.016,-8.07,-3.08,-11.719,-8.364,-9.317l-115.59,44.571c-7.89,3.165,-7.843,7.567,-1.438,9.523l29.663,9.259l68.673,-43.325c3.242,-1.966,6.218,-0.91,3.776,1.258"/></svg>
+                            </span>
+                        </span></li>
+                        <li><span class="mark">✓</span> Банк, Госуслуги и доставка — как обычно</li>
+                    </ul>
+
+                    <div class="hero-actions">
+                        <a href="https://blockpost.site/support/" class="btn btn-lg">Купить роутер</a>
+                        <a href="#setup" class="btn-ghost">Как подключить</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <img src="img/router.svg" alt="Wi-Fi роутер Блокпост с пятью антеннами">
+                    <div class="hero-note">✓ Уже настроен</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <h2>Зачем он нужен?</h2>
+                    <p>Четыре вещи, ради которых покупают роутер. Всё сразу, на всех устройствах дома.</p>
+                </div>
+
+                <div class="use-cases">
+                    <div class="use-card">
+                        <div class="use-icon">📺</div>
+                        <h3>Видео</h3>
+                        <p>Смотрим YouTube на телевизоре — без рекламы.</p>
+                    </div>
+                    <div class="use-card">
+                        <div class="use-icon">🤖</div>
+                        <h3>Нейросети</h3>
+                        <p>Спросить совет, перевести письмо, написать текст.</p>
+                    </div>
+                    <div class="use-card">
+                        <div class="use-icon">🎬</div>
+                        <h3>Кинотеатр</h3>
+                        <p>Все фильмы и сериалы уже внутри. Включено в подписку.</p>
+                    </div>
+                    <div class="use-card">
+                        <div class="use-icon">👨‍👩‍👧</div>
+                        <h3>Вся семья</h3>
+                        <p>Один вай-фай на телевизор, телефон, ноутбук и планшет.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <h2>Что откроется</h2>
+                    <p>Раньше писало «ошибка» или «недоступно». Теперь просто работает.</p>
+                </div>
+
+                <div class="logos">
+                    <div class="logo-card">
+                        <div class="tile tile-yt">▶</div>
+                        <span>YouTube</span>
+                    </div>
+                    <div class="logo-card">
+                        <div class="tile tile-tg">
+                            <svg width="76" height="76" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="tg-grad" x1="0.667" y1="0.164" x2="0.417" y2="0.75">
+                                        <stop offset="0" stop-color="#37aee2"/>
+                                        <stop offset="1" stop-color="#1e96c8"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="120" cy="120" r="120" fill="url(#tg-grad)"/>
+                                <path fill="#c8daea" d="M98,175c-3.888,0-3.227-1.468-4.568-5.17L82,132.207 175,74"/>
+                                <path fill="#a9c9dd" d="M98,175c3,0,4.325-1.372,6-3l16-15.558-19.958-12.035"/>
+                                <path fill="#fff" d="M100.04,144.41l48.36,35.729c5.519,3.045,9.501,1.468,10.877,-5.123l19.664,-92.626c2.016,-8.07,-3.08,-11.719,-8.364,-9.317l-115.59,44.571c-7.89,3.165,-7.843,7.567,-1.438,9.523l29.663,9.259l68.673,-43.325c3.242,-1.966,6.218,-0.91,3.776,1.258"/>
+                            </svg>
+                        </div>
+                        <span>Telegram</span>
+                    </div>
+                    <div class="logo-card">
+                        <div class="tile tile-gpt">ChatGPT</div>
+                        <span>Нейросети</span>
+                    </div>
+                    <div class="logo-card">
+                        <div class="tile tile-kino">🎬</div>
+                        <span>Кинотеатр</span>
+                    </div>
+                    <div class="logo-card">
+                        <div class="tile tile-more">+</div>
+                        <span>И другие сайты</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="setup">
+                <div class="section-title">
+                    <h2>Как подключить</h2>
+                    <p>Три шага. Справится любой.</p>
+                </div>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <h3>Вставьте кабель</h3>
+                        <p>Интернет-кабель — в роутер. Роутер — в розетку.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <h3>Подключитесь к роутеру</h3>
+                        <p>Название сети и пароль написаны на наклейке снизу.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <h3>Пользуйтесь</h3>
+                        <p>Больше ничего делать не нужно. Всё уже готово.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <h2>Почему не тормозит</h2>
+                </div>
+
+                <div class="why">
+                    <div class="why-card">
+                        <div class="icon">⚡</div>
+                        <h3>Только нужное — через Блокпост</h3>
+                        <p>Через нашу сеть идут только заблокированные сайты. Всё остальное — напрямую, на полной скорости.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="icon">🧩</div>
+                        <h3>Ничего не надо ставить</h3>
+                        <p>Ни программ на телефон, ни настроек на телевизоре. Роутер всё делает сам.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="icon">🏠</div>
+                        <h3>Работает везде в доме</h3>
+                        <p>Телевизор, ноутбук, телефон, планшет — всё через один вай-фай.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="cinema">
+                    <div>
+                        <h2>Кинотеатр уже внутри</h2>
+                        <p>Все фильмы и сериалы в одном месте. Никаких нескольких подписок — смотрите на телевизоре или телефоне.</p>
+                        <a href="https://blockpost.site/kinopromo/" class="btn">Посмотреть кинотеатр</a>
+                    </div>
+                    <div class="shot">
+                        <img src="img/kino.jpg" alt="Кинотеатр Блокпост: подборка фильмов и сериалов">
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta">
+                <h2>Остались вопросы?</h2>
+                <p>Поможем выбрать и настроить. Это бесплатно.</p>
+                <div class="hero-actions">
+                    <a href="https://blockpost.site/support/" class="btn btn-lg">Купить роутер</a>
+                    <a href="https://t.me/blockpostobhod" class="btn-ghost" target="_blank" rel="noopener">Написать в Telegram</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Блокпост. Все права защищены.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цены на умный роутер — Блокпост</title>
+    <meta name="description" content="Два тарифа на умный Wi-Fi роутер Блокпост: 4 999 ₽ + 180 ₽/мес на 2 устройства или 3 500 ₽ + 399 ₽/мес на 5 устройств. Заказ в Telegram и ВКонтакте.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --accent: #10b981;
+            --gold: #fbbf24;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-color);
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 14px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-ghost {
+            display: inline-block;
+            background: transparent;
+            color: var(--text-main);
+            padding: 14px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: border-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-lg {
+            font-size: 20px;
+            padding: 16px 38px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0 0;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .breadcrumb a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 46px 0 44px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.12);
+            color: #60a5fa;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 7px 16px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            line-height: 1.18;
+            margin-bottom: 16px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* Plans */
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 26px;
+            margin-bottom: 70px;
+        }
+
+        .plan {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 24px;
+            padding: 34px 32px 32px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plan-best {
+            border: 2px solid rgba(16, 185, 129, 0.55);
+            background: radial-gradient(120% 90% at 50% 0%, rgba(16, 185, 129, 0.12), rgba(30, 41, 59, 0.9) 60%);
+        }
+
+        .plan-tag {
+            position: absolute;
+            top: -14px;
+            left: 32px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            color: #93c5fd;
+        }
+
+        .plan-best .plan-tag {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #6ee7b7;
+        }
+
+        .plan h2 {
+            font-size: 24px;
+            margin: 10px 0 4px;
+        }
+
+        .plan-sub {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .price {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.01em;
+        }
+
+        .price-note {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 22px;
+        }
+
+        .monthly {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 22px;
+        }
+
+        .monthly .sum {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .monthly .per {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .devices {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .devices span {
+            display: block;
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .plan ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .plan ul li {
+            display: flex;
+            gap: 10px;
+            font-size: 16px;
+            color: #e2e8f0;
+        }
+
+        .plan ul li::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .plan .btn,
+        .plan .btn-ghost {
+            margin-top: auto;
+            text-align: center;
+        }
+
+        /* Section */
+        .section {
+            padding: 10px 0 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Devices explanation */
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .device-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 22px 16px;
+            text-align: center;
+        }
+
+        .device-card .ico {
+            font-size: 38px;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .device-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .device-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .note-box {
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 16px;
+            padding: 20px 24px;
+            font-size: 17px;
+            color: #e2e8f0;
+        }
+
+        .note-box b {
+            color: #fff;
+        }
+
+        /* Difference */
+        .diff {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .diff-item {
+            display: flex;
+            gap: 18px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 22px 24px;
+            align-items: flex-start;
+        }
+
+        .diff-icon {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .diff-item h3 {
+            font-size: 19px;
+            margin-bottom: 4px;
+        }
+
+        .diff-item p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .diff-item p b {
+            color: #fff;
+        }
+
+        /* Order */
+        .order {
+            text-align: center;
+            background: radial-gradient(120% 140% at 50% 0%, rgba(59, 130, 246, 0.2), rgba(30, 41, 59, 0.5) 65%);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 26px;
+            padding: 48px 30px;
+            margin-bottom: 70px;
+        }
+
+        .order h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .order p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 26px;
+        }
+
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .btn-tg {
+            background: #29a9eb;
+        }
+
+        .btn-tg:hover {
+            background: #1f8fca;
+        }
+
+        .btn-vk {
+            background: #0077ff;
+        }
+
+        .btn-vk:hover {
+            background: #0062d3;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .plans { grid-template-columns: 1fr; }
+            .device-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 34px; }
+            .hero p { font-size: 18px; }
+            .price { font-size: 40px; }
+            .section-title h2 { font-size: 27px; }
+            .order h2 { font-size: 26px; }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: row; align-items: center; }
+            header .btn { padding: 10px 16px; font-size: 15px; }
+            .plan { padding: 30px 22px 24px; }
+            .plan-tag { left: 22px; }
+            .diff-item { flex-direction: column; gap: 12px; }
+            .order-actions .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <a href="https://blockpost.site/" class="logo">
+                <span class="logo-icon"></span>
+                Блокпост
+            </a>
+            <a href="https://cabinet.blockpost.site" class="btn">Личный кабинет</a>
+        </header>
+
+        <main>
+            <p class="breadcrumb"><a href="https://blockpost.site/">Главная</a> &nbsp;/&nbsp; <a href="https://blockpost.site/routers/">Роутер</a> &nbsp;/&nbsp; Цены</p>
+
+            <section class="hero">
+                <span class="eyebrow">Цены</span>
+                <h1>Сколько стоит умный роутер</h1>
+                <p>Два тарифа на выбор. Главное отличие — сколько устройств подключается.</p>
+            </section>
+
+            <section class="plans">
+                <div class="plan">
+                    <div class="plan-tag">Для одного</div>
+                    <h2>План «Один»</h2>
+                    <p class="plan-sub">Роутер + одно ваше устройство</p>
+
+                    <div class="price-row">
+                        <div class="price">4 999 ₽</div>
+                    </div>
+                    <div class="price-note">роутер, платите один раз</div>
+
+                    <div class="monthly">
+                        <div class="sum">180 ₽</div>
+                        <div class="per">в месяц</div>
+                    </div>
+
+                    <div class="devices">
+                        2 устройства
+                        <span>роутер + 1 ваше (телефон или ноутбук)</span>
+                    </div>
+
+                    <ul>
+                        <li>Интернет и все сайты на одном устройстве</li>
+                        <li>Кинотеатр уже включён</li>
+                        <li>В месяц дешевле — 180 ₽</li>
+                    </ul>
+
+                    <a href="#order" class="btn">Заказать</a>
+                </div>
+
+                <div class="plan plan-best">
+                    <div class="plan-tag">Выгоднее на устройство</div>
+                    <h2>План «Семья»</h2>
+                    <p class="plan-sub">Роутер + четыре ваших устройства</p>
+
+                    <div class="price-row">
+                        <div class="price">3 500 ₽</div>
+                    </div>
+                    <div class="price-note">роутер, платите один раз</div>
+
+                    <div class="monthly">
+                        <div class="sum">399 ₽</div>
+                        <div class="per">в месяц</div>
+                    </div>
+
+                    <div class="devices">
+                        5 устройств
+                        <span>роутер + 4 ваших (телефоны, ноутбуки, телевизор)</span>
+                    </div>
+
+                    <ul>
+                        <li>Хватит на всю семью</li>
+                        <li>Каждое устройство — около 80 ₽ в месяц</li>
+                        <li>Роутер дешевле: 3 500 ₽ вместо 4 999 ₽</li>
+                    </ul>
+
+                    <a href="#order" class="btn">Заказать</a>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <h2>Что такое «одно устройство»?</h2>
+                    <p>Это телефон, планшет, ноутбук или телевизор, на котором вы смотрите и читаете. На каждое устройство ставится приложение — и оно работает через Блокпост.</p>
+                </div>
+
+                <div class="device-grid">
+                    <div class="device-card">
+                        <div class="ico">📱</div>
+                        <h3>Телефон</h3>
+                        <p>1 устройство</p>
+                    </div>
+                    <div class="device-card">
+                        <div class="ico">💻</div>
+                        <h3>Ноутбук</h3>
+                        <p>1 устройство</p>
+                    </div>
+                    <div class="device-card">
+                        <div class="ico">📺</div>
+                        <h3>Телевизор</h3>
+                        <p>1 устройство</p>
+                    </div>
+                    <div class="device-card">
+                        <div class="ico">📶</div>
+                        <h3>Роутер</h3>
+                        <p>1 устройство</p>
+                    </div>
+                </div>
+
+                <div class="note-box">
+                    <b>Проще говоря:</b> одно устройство — это одно подключение, как отдельный «пропуск» для телефона или ноутбука. Хотите подключить телефон <b>и</b> ноутбук — это уже два устройства. Роутер в тарифе тоже считается одним устройством, он первый в списке.
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <h2>В чём разница</h2>
+                    <p>Коротко, без мелкого шрифта.</p>
+                </div>
+
+                <div class="diff">
+                    <div class="diff-item">
+                        <div class="diff-icon">💰</div>
+                        <div>
+                            <h3>План «Один» — дешевле в месяц</h3>
+                            <p>180 ₽ вместо 399 ₽. Но устройств меньше: по сути на одного человека — роутер плюс телефон или ноутбук.</p>
+                        </div>
+                    </div>
+                    <div class="diff-item">
+                        <div class="diff-icon">👨‍👩‍👧</div>
+                        <div>
+                            <h3>План «Семья» — дороже в месяц, зато на всех</h3>
+                            <p>399 ₽ в месяц, но 5 устройств: телефоны, ноутбуки и телевизор. Хватит на всю семью.</p>
+                        </div>
+                    </div>
+                    <div class="diff-item">
+                        <div class="diff-icon">🧮</div>
+                        <div>
+                            <h3>За каждое устройство — дешевле</h3>
+                            <p>В Плане «Семья» одно устройство стоит <b>около 80 ₽</b> в месяц, а в Плане «Один» — <b>около 90 ₽</b>. Платите больше в итоге, потому что устройств больше, но каждое обходится дешевле.</p>
+                        </div>
+                    </div>
+                    <div class="diff-item">
+                        <div class="diff-icon">📦</div>
+                        <div>
+                            <h3>Роутер в «Семье» дешевле</h3>
+                            <p>4 999 ₽ в Плане «Один» и <b>3 500 ₽</b> в Плане «Семья». Так проще решиться: вход дешевле, а разница — в подписке на пять устройств.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="order" id="order">
+                <h2>Как заказать</h2>
+                <p>Напишите нам — поможем выбрать тариф и всё настроим.</p>
+                <div class="order-actions">
+                    <a href="https://t.me/blockpostsupport" class="btn btn-lg btn-tg" target="_blank" rel="noopener">Заказать в Telegram</a>
+                    <a href="https://vk.com/blockpostobhod" class="btn btn-lg btn-vk" target="_blank" rel="noopener">Заказать во ВКонтакте</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Блокпост. Все права защищены.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

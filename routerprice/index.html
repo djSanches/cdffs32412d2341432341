@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Цены на умный роутер — Блокпост</title>
-    <meta name="description" content="Два тарифа на умный Wi-Fi роутер Блокпост: 4 999 ₽ + 180 ₽/мес на 2 подключения или 3 500 ₽ + 399 ₽/мес на 5 подключений. Заказ в Telegram и ВКонтакте.">
+    <meta name="description" content="Умный Wi-Fi роутер Блокпост: 4 999 ₽ и подписка 180 ₽/мес (роутер + 1 подключение) или 3 500 ₽ и 399 ₽/мес (роутер + 4 подключения).">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
         :root {
@@ -14,7 +14,6 @@
             --primary-hover: #2563eb;
             --text-main: #f8fafc;
             --text-muted: #cbd5e1;
-            --accent: #10b981;
             --gold: #fbbf24;
         }
 
@@ -34,7 +33,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 0 20px;
         }
@@ -72,32 +71,16 @@
             display: inline-block;
             background: var(--primary-color);
             color: #fff;
-            padding: 14px 30px;
+            padding: 12px 26px;
             border-radius: 10px;
             text-decoration: none;
             font-weight: 700;
             transition: background 0.3s ease;
+            white-space: nowrap;
         }
 
         .btn:hover {
             background: var(--primary-hover);
-        }
-
-        .btn-ghost {
-            display: inline-block;
-            background: transparent;
-            color: var(--text-main);
-            padding: 14px 30px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 700;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            transition: border-color 0.3s ease, color 0.3s ease;
-        }
-
-        .btn-ghost:hover {
-            border-color: var(--primary-color);
-            color: var(--primary-color);
         }
 
         .btn-lg {
@@ -124,272 +107,33 @@
         /* Hero */
         .hero {
             text-align: center;
-            padding: 46px 0 44px;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            background: rgba(59, 130, 246, 0.12);
-            color: #60a5fa;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 7px 16px;
-            border-radius: 999px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 44px 0 34px;
         }
 
         .hero h1 {
-            font-size: 46px;
-            line-height: 1.18;
-            margin-bottom: 16px;
+            font-size: 44px;
+            line-height: 1.16;
+            margin-bottom: 14px;
             background: linear-gradient(to right, #60a5fa, #a78bfa);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            font-size: 20px;
-            color: var(--text-muted);
-            max-width: 640px;
-            margin: 0 auto;
-        }
-
-        /* Plans */
-        .plans {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 26px;
-            margin-bottom: 70px;
-        }
-
-        .plan {
-            position: relative;
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 24px;
-            padding: 34px 32px 32px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .plan-best {
-            border: 2px solid rgba(16, 185, 129, 0.55);
-            background: radial-gradient(120% 90% at 50% 0%, rgba(16, 185, 129, 0.12), rgba(30, 41, 59, 0.9) 60%);
-        }
-
-        .plan-tag {
-            position: absolute;
-            top: -14px;
-            left: 32px;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            padding: 6px 14px;
-            border-radius: 999px;
-            background: rgba(59, 130, 246, 0.2);
-            border: 1px solid rgba(59, 130, 246, 0.45);
-            color: #93c5fd;
-        }
-
-        .plan-best .plan-tag {
-            background: rgba(16, 185, 129, 0.18);
-            border-color: rgba(16, 185, 129, 0.5);
-            color: #6ee7b7;
-        }
-
-        .plan h2 {
-            font-size: 24px;
-            margin: 10px 0 4px;
-        }
-
-        .plan-sub {
-            color: var(--text-muted);
-            font-size: 16px;
-            margin-bottom: 24px;
-        }
-
-        .price-row {
-            display: flex;
-            align-items: flex-end;
-            gap: 10px;
-            margin-bottom: 6px;
-        }
-
-        .price {
-            font-size: 46px;
-            font-weight: 800;
-            line-height: 1;
-            letter-spacing: -0.01em;
-        }
-
-        .price-note {
-            display: none;
-        }
-
-        .monthly {
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            margin-bottom: 22px;
-        }
-
-        .monthly .sum {
-            font-size: 34px;
-            font-weight: 800;
-            color: var(--gold);
-            line-height: 1;
-        }
-
-        .monthly .per {
-            color: var(--text-muted);
-            font-size: 16px;
-        }
-
-        .per-note {
-            display: block;
-            font-size: 14px;
-            color: #94a3b8;
-        }
-
-        .devices {
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.28);
-            border-radius: 14px;
-            padding: 14px 18px;
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 22px;
-        }
-
-        .devices span {
-            display: block;
-            font-size: 15px;
-            font-weight: 400;
-            color: var(--text-muted);
-        }
-
-        .plan ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 28px;
-        }
-
-        .plan ul li {
-            display: flex;
-            gap: 10px;
-            font-size: 16px;
-            color: #e2e8f0;
-        }
-
-        .plan ul li::before {
-            content: "✓";
-            color: var(--accent);
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .plan .btn,
-        .plan .btn-ghost {
-            margin-top: auto;
-            text-align: center;
-        }
-
-        /* Section */
-        .section {
-            padding: 10px 0 60px;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 34px;
-        }
-
-        .section-title h2 {
-            font-size: 34px;
-            line-height: 1.2;
-            margin-bottom: 10px;
-        }
-
-        .section-title p {
-            color: var(--text-muted);
-            font-size: 18px;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        .note-box {
-            background: rgba(59, 130, 246, 0.08);
-            border: 1px solid rgba(59, 130, 246, 0.25);
-            border-radius: 16px;
-            padding: 20px 24px;
-            font-size: 17px;
-            color: #e2e8f0;
-        }
-
-        .note-box b {
-            color: #fff;
-        }
-
-        /* Difference */
-        .diff {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .diff-item {
-            display: flex;
-            gap: 18px;
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 18px;
-            padding: 22px 24px;
-            align-items: flex-start;
-        }
-
-        .diff-icon {
-            flex-shrink: 0;
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            background: rgba(59, 130, 246, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-        }
-
-        .diff-item h3 {
             font-size: 19px;
-            margin-bottom: 4px;
-        }
-
-        .diff-item p {
             color: var(--text-muted);
-            font-size: 16px;
+            max-width: 620px;
+            margin: 0 auto;
         }
 
-        .diff-item p b {
-            color: #fff;
-        }
-
-        /* Order */
+        /* Order block */
         .order {
             text-align: center;
             background: radial-gradient(120% 140% at 50% 0%, rgba(59, 130, 246, 0.2), rgba(30, 41, 59, 0.5) 65%);
             border: 1px solid rgba(59, 130, 246, 0.25);
             border-radius: 24px;
             padding: 32px 26px;
-            margin-bottom: 46px;
+            margin-bottom: 50px;
         }
 
         .order h2 {
@@ -426,6 +170,140 @@
             background: #0062d3;
         }
 
+        /* Offer */
+        .offer {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .offer img.router {
+            display: block;
+            width: min(100%, 470px);
+            height: auto;
+            margin: 0 auto 10px;
+            filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.55));
+        }
+
+        .offer-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 22px;
+            padding: 8px 30px 24px;
+        }
+
+        .offer-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            text-align: left;
+        }
+
+        .offer-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .offer-row span {
+            font-size: 17px;
+            color: var(--text-muted);
+        }
+
+        .offer-row b {
+            font-size: 30px;
+            font-weight: 800;
+            white-space: nowrap;
+            color: var(--text-main);
+        }
+
+        .offer-row b small {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .offer-row b.gold {
+            color: var(--gold);
+        }
+
+        .offer-note {
+            margin-top: 14px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 15px;
+            color: #94a3b8;
+            text-align: left;
+        }
+
+        .or {
+            text-align: center;
+            margin: 26px 0;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .or span {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .or span::before,
+        .or span::after {
+            content: "";
+            width: 70px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Where */
+        .where {
+            display: flex;
+            align-items: center;
+            gap: 44px;
+            margin: 70px auto 0;
+            max-width: 940px;
+        }
+
+        .where img {
+            display: block;
+            width: 260px;
+            height: auto;
+            flex-shrink: 0;
+            border-radius: 26px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .where-text {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .where-item h3 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .where-item:first-child h3 {
+            color: #6ee7b7;
+        }
+
+        .where-item:last-child h3 {
+            color: #93c5fd;
+        }
+
+        .where-item p {
+            font-size: 17px;
+            color: var(--text-muted);
+        }
+
         /* Footer */
         footer {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -433,20 +311,36 @@
             text-align: center;
             color: #94a3b8;
             font-size: 15px;
+            margin-top: 70px;
         }
 
         /* Адаптивность */
         @media (max-width: 900px) {
-            .plans { grid-template-columns: 1fr; }
-            
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 17px; }
+
+            .offer img.router { width: min(100%, 320px); }
+            .offer-card { padding: 6px 20px 18px; }
+
+            .offer-row b { font-size: 24px; }
+            .offer-row span { font-size: 15px; }
+
+            .where {
+                flex-direction: column;
+                gap: 26px;
+                margin-top: 50px;
+            }
+
+            .where img { width: 220px; }
+            .where-text { gap: 20px; }
+            .where-item h3 { font-size: 21px; }
+        }
 
         @media (max-width: 768px) {
             header { flex-direction: row; align-items: center; }
             header .btn { padding: 10px 16px; font-size: 15px; }
-            .plan { padding: 30px 22px 24px; }
-            .plan-tag { left: 22px; }
-            .diff-item { flex-direction: column; gap: 12px; }
             .order-actions .btn { width: 100%; text-align: center; }
+            .where-item p { font-size: 16px; }
         }
     </style>
 </head>
@@ -465,9 +359,8 @@
             <p class="breadcrumb"><a href="https://blockpost.site/">Главная</a> &nbsp;/&nbsp; <a href="https://blockpost.site/routers/">Роутер</a> &nbsp;/&nbsp; Цены</p>
 
             <section class="hero">
-                <span class="eyebrow">Цены</span>
                 <h1>Сколько стоит умный роутер</h1>
-                <p>Два тарифа на выбор. Главное отличие — сколько подключений нужно.</p>
+                <p>Два варианта на выбор. Разница — в подписке.</p>
             </section>
 
             <section class="order" id="order">
@@ -479,64 +372,48 @@
                 </div>
             </section>
 
-            <section class="plans">
-                <div class="plan">
-                    <div class="plan-tag">Для одного</div>
-                    <h2>2 VPN подключения</h2>
-                    <p class="plan-sub">Роутер + одно ваше устройство</p>
-
-                    <div class="price-row">
-                        <div class="price">4 999 ₽</div>
+            <section class="offer">
+                <img class="router" src="img/router.png" alt="Умный Wi-Fi роутер Блокпост">
+                <div class="offer-card">
+                    <div class="offer-row">
+                        <span>Цена роутера</span>
+                        <b>4 999 ₽</b>
                     </div>
-
-                    <div class="monthly">
-                        <div class="sum">180 ₽</div>
-                        <div class="per">в месяц <span class="per-note">(90 ₽ за одно устройство)</span></div>
+                    <div class="offer-row">
+                        <span>Подписка на роутер</span>
+                        <b class="gold">180 ₽<small> /мес</small></b>
                     </div>
-
-                    <div class="devices">
-                        роутер + 1 ваше устройство
-                        <span>(например смартфон)</span>
-                    </div>
-
-                    <ul>
-                        <li>Кинотеатр уже включён</li>
-                    </ul>
-
-                    <a href="#order" class="btn">Заказать</a>
-                </div>
-
-                <div class="plan plan-best">
-                    <div class="plan-tag">Выгоднее на устройство</div>
-                    <h2>5 VPN подключений</h2>
-                    <p class="plan-sub">Роутер + четыре ваших устройства</p>
-
-                    <div class="price-row">
-                        <div class="price">3 500 ₽</div>
-                    </div>
-
-                    <div class="monthly">
-                        <div class="sum">399 ₽</div>
-                        <div class="per">в месяц <span class="per-note">(~80 ₽ за одно устройство)</span></div>
-                    </div>
-
-                    <div class="devices">
-                        роутер + 4 ваших устройств
-                        <span>(телефоны, ноутбуки)</span>
-                    </div>
-
-                    <ul>
-                        <li>Кинотеатр уже включён</li>
-                        <li>Роутер дешевле: 3 500 ₽ вместо 4 999 ₽</li>
-                    </ul>
-
-                    <a href="#order" class="btn">Заказать</a>
+                    <p class="offer-note">Подписка за сервер для роутера и одно подключение через приложение (например, для пользования вне дома).</p>
                 </div>
             </section>
 
-            <section class="section" style="padding-top: 0;">
-                <div class="note-box">
-                    <b>Что такое VPN подключения?</b> Это обычные подключения для смартфона и других устройств — чтобы пользоваться сервисами вне дома. А дома всё работает через роутер.
+            <div class="or"><span>или</span></div>
+
+            <section class="offer">
+                <div class="offer-card">
+                    <div class="offer-row">
+                        <span>Цена роутера</span>
+                        <b>3 500 ₽</b>
+                    </div>
+                    <div class="offer-row">
+                        <span>Подписка на роутер</span>
+                        <b class="gold">399 ₽<small> /мес</small></b>
+                    </div>
+                    <p class="offer-note">Подписка за сервер для роутера и 4 подключения через приложение.</p>
+                </div>
+            </section>
+
+            <section class="where">
+                <img src="img/phone.jpg" alt="Приложение BlockPost со списком серверов">
+                <div class="where-text">
+                    <div class="where-item">
+                        <h3>Дома — через роутер</h3>
+                        <p>Телевизор, приставка, компьютер и телефон — без отдельных приложений.</p>
+                    </div>
+                    <div class="where-item">
+                        <h3>Вне дома</h3>
+                        <p>Ваша подписка Blockpost в приложении.</p>
+                    </div>
                 </div>
             </section>
         </main>

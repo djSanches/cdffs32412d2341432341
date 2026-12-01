@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -320,39 +320,6 @@
             max-width: 700px;
             margin: 0 auto;
         }
-
-        /* Devices explanation */
-        .device-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin-bottom: 22px;
-        }
-
-        .device-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 18px;
-            padding: 22px 16px;
-            text-align: center;
-        }
-
-        .device-card .ico {
-            font-size: 38px;
-            line-height: 1;
-            margin-bottom: 10px;
-        }
-
-        .device-card h3 {
-            font-size: 17px;
-            font-weight: 700;
-        }
-
-        .device-card p {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
         .note-box {
             background: rgba(59, 130, 246, 0.08);
             border: 1px solid rgba(59, 130, 246, 0.25);
@@ -416,20 +383,20 @@
             text-align: center;
             background: radial-gradient(120% 140% at 50% 0%, rgba(59, 130, 246, 0.2), rgba(30, 41, 59, 0.5) 65%);
             border: 1px solid rgba(59, 130, 246, 0.25);
-            border-radius: 26px;
-            padding: 48px 30px;
-            margin-bottom: 70px;
+            border-radius: 24px;
+            padding: 32px 26px;
+            margin-bottom: 46px;
         }
 
         .order h2 {
-            font-size: 32px;
-            margin-bottom: 10px;
+            font-size: 27px;
+            margin-bottom: 8px;
         }
 
         .order p {
             color: var(--text-muted);
-            font-size: 18px;
-            margin-bottom: 26px;
+            font-size: 17px;
+            margin-bottom: 20px;
         }
 
         .order-actions {
@@ -467,13 +434,7 @@
         /* Адаптивность */
         @media (max-width: 900px) {
             .plans { grid-template-columns: 1fr; }
-            .device-grid { grid-template-columns: repeat(2, 1fr); }
-            .hero h1 { font-size: 34px; }
-            .hero p { font-size: 18px; }
-            .price { font-size: 40px; }
-            .section-title h2 { font-size: 27px; }
-            .order h2 { font-size: 26px; }
-        }
+            
 
         @media (max-width: 768px) {
             header { flex-direction: row; align-items: center; }
@@ -503,6 +464,15 @@
                 <span class="eyebrow">Цены</span>
                 <h1>Сколько стоит умный роутер</h1>
                 <p>Два тарифа на выбор. Главное отличие — сколько устройств подключается.</p>
+            </section>
+
+            <section class="order" id="order">
+                <h2>Заказать роутер</h2>
+                <p>Ответим, поможем выбрать тариф и всё настроим.</p>
+                <div class="order-actions">
+                    <a href="https://t.me/blockpostsupport" class="btn btn-lg btn-tg" target="_blank" rel="noopener">Заказать в Telegram</a>
+                    <a href="https://vk.com/blockpostobhod" class="btn btn-lg btn-vk" target="_blank" rel="noopener">Заказать во ВКонтакте</a>
+                </div>
             </section>
 
             <section class="plans">
@@ -566,36 +536,8 @@
             </section>
 
             <section class="section">
-                <div class="section-title">
-                    <h2>Что такое «одно устройство»?</h2>
-                    <p>Это телефон, планшет, ноутбук или телевизор, на котором вы смотрите и читаете. На каждое устройство ставится приложение — и оно работает через Блокпост.</p>
-                </div>
-
-                <div class="device-grid">
-                    <div class="device-card">
-                        <div class="ico">📱</div>
-                        <h3>Телефон</h3>
-                        <p>1 устройство</p>
-                    </div>
-                    <div class="device-card">
-                        <div class="ico">💻</div>
-                        <h3>Ноутбук</h3>
-                        <p>1 устройство</p>
-                    </div>
-                    <div class="device-card">
-                        <div class="ico">📺</div>
-                        <h3>Телевизор</h3>
-                        <p>1 устройство</p>
-                    </div>
-                    <div class="device-card">
-                        <div class="ico">📶</div>
-                        <h3>Роутер</h3>
-                        <p>1 устройство</p>
-                    </div>
-                </div>
-
                 <div class="note-box">
-                    <b>Проще говоря:</b> одно устройство — это одно подключение, как отдельный «пропуск» для телефона или ноутбука. Хотите подключить телефон <b>и</b> ноутбук — это уже два устройства. Роутер в тарифе тоже считается одним устройством, он первый в списке.
+                    <b>Что такое «одно устройство»?</b> Это наше приложение на телефоне. Оно работает через мобильный интернет — дома и в любом другом месте. Один телефон — одно устройство, роутер идёт отдельно.
                 </div>
             </section>
 
@@ -634,15 +576,6 @@
                             <p>4 999 ₽ в Плане «Один» и <b>3 500 ₽</b> в Плане «Семья». Так проще решиться: вход дешевле, а разница — в подписке на пять устройств.</p>
                         </div>
                     </div>
-                </div>
-            </section>
-
-            <section class="order" id="order">
-                <h2>Как заказать</h2>
-                <p>Напишите нам — поможем выбрать тариф и всё настроим.</p>
-                <div class="order-actions">
-                    <a href="https://t.me/blockpostsupport" class="btn btn-lg btn-tg" target="_blank" rel="noopener">Заказать в Telegram</a>
-                    <a href="https://vk.com/blockpostobhod" class="btn btn-lg btn-vk" target="_blank" rel="noopener">Заказать во ВКонтакте</a>
                 </div>
             </section>
         </main>

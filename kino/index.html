@@ -184,6 +184,44 @@
             margin-bottom: 18px;
         }
 
+        .gate-body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            max-width: 760px;
+            margin: 0 auto 8px;
+            text-align: left;
+        }
+
+        .gate-body p {
+            margin: 0;
+            max-width: none;
+        }
+
+        .gate-mini {
+            flex-shrink: 0;
+            width: 96px;
+        }
+
+        .gate-mini img {
+            display: block;
+            width: 96px;
+            height: 96px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .gate-mini figcaption {
+            margin-top: 7px;
+            font-size: 11px;
+            line-height: 1.25;
+            text-align: center;
+            color: #fcd34d;
+        }
+
         .gate h2 {
             font-size: 40px;
             line-height: 1.15;
@@ -430,6 +468,7 @@
             .gate { padding: 32px 22px; margin-bottom: 50px; }
             .gate h2 { font-size: 25px; }
             .gate p { font-size: 15px; }
+            .gate-body { flex-direction: column; text-align: center; gap: 16px; }
             .gate-cta { width: 100%; font-size: 17px; padding: 14px 20px; }
             .step-block h3 { font-size: 20px; }
             .step-num { width: 38px; height: 38px; font-size: 16px; }
@@ -460,9 +499,14 @@
             </section>
 
             <section class="gate">
-                <div class="gate-icon">🔒</div>
                 <h2>Доступ к кинотеатру только через наши серверы!</h2>
-                <p>Кинотека открывается исключительно внутри сети <b>Блокпост</b>. Если сервер Блокпост не подключён, сайт кинотеатра и приложение не загрузят контент — сначала подключитесь к серверу, затем открывайте кино.</p>
+                <div class="gate-body">
+                    <p>Кинотека работает только внутри сети <b>Блокпост</b>. Нет подключения — кино не загрузится.</p>
+                    <figure class="gate-mini">
+                        <img src="img/connect.jpg" alt="Экран приложения с включённым подключением Блокпост">
+                        <figcaption>Включите подключение</figcaption>
+                    </figure>
+                </div>
                 <a href="https://cabinet.blockpost.site" class="btn gate-cta">Купить подписку</a>
             </section>
 

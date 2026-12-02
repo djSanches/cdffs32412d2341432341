@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Блокпост — Система беспрепятственного доступа</title>
+    <title>Блокпост — Подписка на комфорт</title>
+    <meta name="description" content="Блокпост — подписка на комфорт: доступ к неработающим сервисам через мощные VPS-серверы, приватный онлайн-кинотеатр без рекламы и умный Wi-Fi роутер.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 0 H52 A12 12 0 0 0 64 12 V52 A12 12 0 0 0 52 64 H12 A12 12 0 0 0 0 52 V12 A12 12 0 0 0 12 0 Z' fill='%233b82f6'/%3E%3C/svg%3E">
     <link rel="alternate icon" type="image/svg+xml" href="favicon.svg">
     <style>
@@ -39,11 +40,13 @@
 
         /* Header */
         header {
-            padding: 24px 0;
+            padding: 22px 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 18px;
+            flex-wrap: wrap;
         }
 
         .logo {
@@ -54,6 +57,8 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            white-space: nowrap;
+            margin-right: auto;
         }
 
         .logo-icon {
@@ -64,156 +69,175 @@
             display: inline-block;
         }
 
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: border-color 0.25s ease, color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            border-color: var(--primary-color);
+            color: #93c5fd;
+        }
+
+        .nav a.nav-accent {
+            border-color: rgba(96, 165, 250, 0.45);
+            color: #60a5fa;
+        }
+
+        .tg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            line-height: 0;
+        }
+
         .btn {
             display: inline-block;
             background: var(--primary-color);
             color: #fff;
-            padding: 10px 24px;
-            border-radius: 8px;
+            padding: 12px 26px;
+            border-radius: 10px;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             transition: background 0.3s ease;
+            text-align: center;
         }
 
         .btn:hover {
             background: var(--primary-hover);
         }
 
-        .btn[style*="transparent"]:hover {
-            background: rgba(255, 255, 255, 0.08) !important;
+        .btn-lg {
+            font-size: 18px;
+            padding: 15px 36px;
         }
 
-        /* Hero Section */
+        .btn-ghost {
+            display: inline-block;
+            background: transparent;
+            color: var(--text-main);
+            padding: 12px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: border-color 0.3s ease, color 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--primary-color);
+            color: #93c5fd;
+        }
+
+        /* Hero */
         .hero {
-            padding: 100px 0 80px;
+            padding: 80px 0 70px;
             text-align: center;
         }
 
         .hero h1 {
-            font-size: 48px;
-            margin-bottom: 24px;
-            line-height: 1.2;
+            font-size: 54px;
+            line-height: 1.12;
+            margin-bottom: 22px;
             background: linear-gradient(to right, #60a5fa, #a78bfa);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            font-size: 20px;
+            font-size: 21px;
             color: var(--text-muted);
-            max-width: 700px;
-            margin: 0 auto 40px;
+            max-width: 780px;
+            margin: 0 auto 34px;
         }
 
-        .header-break {
-            display: none;
+        .hero p b {
+            color: #e2e8f0;
+            font-weight: 600;
         }
 
-        .arrow-point {
-            animation: arrow-nudge 1.4s ease-in-out infinite;
-        }
-
-        @keyframes arrow-nudge {
-            0%, 100% { transform: translateX(0); opacity: 0.85; }
-            50% { transform: translateX(6px); opacity: 1; }
-        }
-
-        .arrow-point[style*="rotate(180deg)"] {
-            animation-name: arrow-nudge-left;
-        }
-
-        @keyframes arrow-nudge-left {
-            0%, 100% { transform: rotate(180deg) translateX(0); opacity: 0.85; }
-            50% { transform: rotate(180deg) translateX(6px); opacity: 1; }
-        }
-
-        /* Features Section */
+        /* Feature blocks */
         .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-bottom: 90px;
         }
 
-        .card {
+        .feature {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 0;
             background: var(--card-bg);
-            padding: 40px 30px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        .card-icon {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-
-        .card h3 {
-            font-size: 22px;
-            margin-bottom: 15px;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 16px;
-        }
-
-        /* Premium Services */
-        .premium {
-            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 24px;
-            padding: 60px;
-            margin-bottom: 100px;
-            border: 1px solid rgba(59, 130, 246, 0.2);
+            overflow: hidden;
+            align-items: stretch;
         }
 
-        .premium-header {
-            text-align: center;
-            margin-bottom: 50px;
+        .feature.rev {
+            grid-template-columns: 1fr 380px;
         }
 
-        .premium-header h2 {
-            font-size: 36px;
-            margin-bottom: 15px;
+        .feature-img {
+            height: 340px;
+            background: #0b1220;
         }
 
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
+        .feature-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
-        .service-item {
+        .feature-img.contain {
+            background: radial-gradient(75% 65% at 50% 42%, rgba(59, 130, 246, 0.22), rgba(11, 18, 32, 0.9) 72%);
+        }
+
+        .feature-img.contain img {
+            object-fit: contain;
+            padding: 8px;
+        }
+
+        .feature-body {
+            padding: 40px 44px;
             display: flex;
-            gap: 20px;
-        }
-
-        .service-icon {
-            flex-shrink: 0;
-            width: 48px;
-            height: 48px;
-            background: rgba(59, 130, 246, 0.1);
-            color: var(--primary-color);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: center;
-            font-size: 24px;
+            align-items: flex-start;
+            gap: 14px;
         }
 
-        .service-info h4 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: var(--text-main);
+        .feature.rev .feature-img {
+            order: 2;
         }
 
-        .service-info p {
+        .feature h2 {
+            font-size: 30px;
+            line-height: 1.2;
+        }
+
+        .feature p {
+            font-size: 17px;
             color: var(--text-muted);
+            max-width: 620px;
         }
 
         /* Footer */
@@ -224,134 +248,54 @@
             color: var(--text-muted);
         }
 
-        /* Video Modal */
-        .video-modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .video-modal-overlay.active {
-            display: flex;
-        }
-
-        .video-modal-content {
-            position: relative;
-            width: 100%;
-            max-width: 560px;
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .video-modal-close {
-            position: absolute;
-            top: -44px;
-            right: 0;
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: var(--text-main);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            font-size: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s ease;
-        }
-
-        .video-modal-close:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        /* Ролик вертикальный (9:16), поэтому окно подстраивается под него */
-        .video-wrap {
-            position: relative;
-            width: min(100%, 40.5vh); /* 9:16 при высоте 72vh */
-            max-height: 72vh;
-            aspect-ratio: 9 / 16;
-            margin: 0 auto;
-            overflow: hidden;
-            border-radius: 10px;
-            background: #000;
-        }
-
-        .video-wrap iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .video-fallback {
-            margin-top: 14px;
-            text-align: center;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        .video-fallback a {
-            color: var(--accent);
-        }
-
-        /* Адаптивность для мобильных устройств (смартфоны) */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 36px; }
+        /* Адаптивность */
+        @media (max-width: 980px) {
+            .hero h1 { font-size: 38px; }
             .hero p { font-size: 18px; }
-            .premium { padding: 40px 20px; }
+            .hero { padding: 54px 0 46px; }
 
-            header {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 14px;
-            }
-
-            header > div {
-                gap: 8px !important;
-                flex-wrap: wrap;
-                justify-content: flex-start;
-            }
-
-            .header-break {
-                display: block;
-                flex-basis: 100%;
-                height: 0;
-            }
-
-            header .btn {
-                padding: 8px 10px;
-                font-size: 12.5px;
-            }
-            
-            /* Правки для мобильного отображения дополнительных услуг */
-            .services-grid {
+            .feature,
+            .feature.rev {
                 grid-template-columns: 1fr;
-                gap: 30px;
             }
-            
-            .service-item {
-                flex-direction: column;
-                align-items: flex-start;
+
+            .feature.rev .feature-img { order: 0; }
+
+            .feature-img {
+                height: 220px;
+            }
+
+            .feature-body {
+                padding: 28px 26px 32px;
+            }
+
+            .feature h2 { font-size: 23px; }
+            .feature p { font-size: 16px; }
+            .feature .btn { width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: row;
+                align-items: center;
                 gap: 12px;
             }
 
-            .arrow-point {
-                width: 26px;
-                height: 20px;
+            .nav {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
             }
+
+            .nav a {
+                font-size: 14px;
+                padding: 9px 10px;
+                text-align: center;
+            }
+
+            .feature-img { height: 200px; }
+            .feature-img.contain { height: 260px; }
         }
     </style>
 </head>
@@ -359,93 +303,74 @@
 
     <div class="container">
         <header>
-            <a href="#" class="logo">
+            <a href="https://blockpost.site/" class="logo">
                 <span class="logo-icon"></span>
                 Блокпост
             </a>
-            <div style="display: flex; align-items: center; gap: 16px;">
-                <a href="https://t.me/blockpostobhod" target="_blank" rel="noopener" aria-label="Telegram" style="display: flex; align-items: center; justify-content: center; flex-shrink: 0; line-height: 0;">
-                    <svg width="36" height="36" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="tg-grad" x1="0.667" y1="0.164" x2="0.417" y2="0.75">
-                                <stop offset="0" stop-color="#37aee2"/>
-                                <stop offset="1" stop-color="#1e96c8"/>
-                            </linearGradient>
-                        </defs>
-                        <circle cx="120" cy="120" r="120" fill="url(#tg-grad)"/>
-                        <path fill="#c8daea" d="M98,175c-3.888,0-3.227-1.468-4.568-5.17L82,132.207 175,74"/>
-                        <path fill="#a9c9dd" d="M98,175c3,0,4.325-1.372,6-3l16-15.558-19.958-12.035"/>
-                        <path fill="#fff" d="M100.04,144.41l48.36,35.729c5.519,3.045,9.501,1.468,10.877,-5.123l19.664,-92.626c2.016,-8.07,-3.08,-11.719,-8.364,-9.317l-115.59,44.571c-7.89,3.165,-7.843,7.567,-1.438,9.523l29.663,9.259l68.673,-43.325c3.242,-1.966,6.218,-0.91,3.776,1.258"/>
-                    </svg>
-                </a>
-                <button onclick="openVideoModal()" class="btn" style="background: transparent; border: 1px solid rgba(16, 185, 129, 0.4); color: var(--accent); display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 16px;">
-                    <span style="font-size: 14px;">▶</span> Видеоинструкция
-                </button>
-                <span class="header-break" aria-hidden="true"></span>
-                <a href="https://blockpost.site/kinopromo/" class="btn" style="background: transparent; border: 1px solid rgba(96, 165, 250, 0.45); color: #60a5fa;">Кинотеатр</a>
-                <a href="https://blockpost.site/instructions/" class="btn" style="background: transparent; border: 1px solid rgba(255, 255, 255, 0.15); color: var(--text-main);">Советы</a>
-            </div>
+
+            <a href="https://t.me/blockpostobhod" class="tg" target="_blank" rel="noopener" aria-label="Telegram">
+                <svg width="36" height="36" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="tg-grad" x1="0.667" y1="0.164" x2="0.417" y2="0.75">
+                            <stop offset="0" stop-color="#37aee2"/>
+                            <stop offset="1" stop-color="#1e96c8"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="120" cy="120" r="120" fill="url(#tg-grad)"/>
+                    <path fill="#c8daea" d="M98,175c-3.888,0-3.227-1.468-4.568-5.17L82,132.207 175,74"/>
+                    <path fill="#a9c9dd" d="M98,175c3,0,4.325-1.372,6-3l16-15.558-19.958-12.035"/>
+                    <path fill="#fff" d="M100.04,144.41l48.36,35.729c5.519,3.045,9.501,1.468,10.877,-5.123l19.664,-92.626c2.016,-8.07,-3.08,-11.719,-8.364,-9.317l-115.59,44.571c-7.89,3.165,-7.843,7.567,-1.438,9.523l29.663,9.259l68.673,-43.325c3.242,-1.966,6.218,-0.91,3.776,1.258"/>
+                </svg>
+            </a>
+
+            <nav class="nav">
+                <a href="https://blockpost.site/kinopromo/">Кинотеатр</a>
+                <a href="https://blockpost.site/routers/">Умный Wi-Fi роутер</a>
+                <a href="https://blockpost.site/instructions/">Советы</a>
+                <a href="https://cabinet.blockpost.site" class="nav-accent">Личный кабинет</a>
+            </nav>
         </header>
 
         <main>
             <section class="hero">
-                <h1>Границ больше не существует</h1>
-                <p><strong>Блокпост</strong> — это надежная система беспрепятственного доступа к любым заблокированным ресурсам. Работайте с <b>ChatGPT, Grok, Gemini</b> и другими мировыми нейросетями и сервисами без ограничений.</p>
-                <div style="margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 4px;">
-                    <svg class="arrow-point" width="46" height="30" viewBox="0 0 46 30">
-                        <path d="M2 15 H38 M38 15 L26 4 M38 15 L26 26" stroke="#ef4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    </svg>
-                    <button onclick="openVideoModal()" style="background: rgba(16, 185, 129, 0.08); border: 2px solid var(--accent); color: var(--accent); padding: 14px 32px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 17px; font-family: inherit; display: inline-flex; align-items: center; gap: 10px; transition: background 0.3s ease;" onmouseover="this.style.background='rgba(16,185,129,0.18)'" onmouseout="this.style.background='rgba(16,185,129,0.08)'">
-                        <span>▶</span> Видеоинструкция
-                    </button>
-                    <svg class="arrow-point" width="46" height="30" viewBox="0 0 46 30" style="transform: rotate(180deg);">
-                        <path d="M2 15 H38 M38 15 L26 4 M38 15 L26 26" stroke="#ef4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    </svg>
-                </div>
-                <a href="https://cabinet.blockpost.site" class="btn" style="font-size: 18px; padding: 14px 32px;">Начать работу</a>
+                <h1>Блокпост — Подписка на комфорт</h1>
+                <p>Одна подписка вместо десятка сервисов: <b>открытый интернет</b>, <b>свой кинотеатр</b> и <b>умный роутер</b> для всего дома.</p>
+                <a href="https://cabinet.blockpost.site" class="btn btn-lg">Начать работу</a>
             </section>
 
             <section class="features">
-                <div class="card">
-                    <div class="card-icon">🚀</div>
-                    <h3>Эталонная скорость</h3>
-                    <p>Наши каналы оптимизированы для максимальной пропускной способности. Смотрите видео в 4K и работайте с тяжелыми запросами без задержек и обрывов соединения.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">🛡️</div>
-                    <h3>Абсолютная приватность</h3>
-                    <p>Мы исповедуем строгую политику нулевого логирования. Никакого сбора данных, никаких утечек. Ваша цифровая жизнь остается исключительно вашей.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">💎</div>
-                    <h3>Приватные серверы</h3>
-                    <p>Мы не продаем доступ в "общий котел". Наши серверы не перегружены тысячами пользователей, что гарантирует вам стабильность и премиальное качество связи 24/7.</p>
-                </div>
-            </section>
+                <article class="feature">
+                    <div class="feature-img contain">
+                        <img src="img/servers.jpg" alt="Приложение Блокпост со списком серверов">
+                    </div>
+                    <div class="feature-body">
+                        <h2>Доступ к неработающим сервисам</h2>
+                        <p>YouTube и другие сервисы, которые не открываются. Работают через мощные VPS-серверы — быстро, стабильно и без обрывов.</p>
+                        <a href="https://cabinet.blockpost.site" class="btn">Подключить</a>
+                    </div>
+                </article>
 
-            <section class="premium">
-                <div class="premium-header">
-                    <h2>Продвинутые решения для ваших задач</h2>
-                    <p style="color: var(--text-muted);">Больше, чем просто доступ. Настройте интернет под свои нужды.</p>
-                </div>
-                
-                <div class="services-grid">
-                    <div class="service-item">
-                        <div class="service-icon">🧠</div>
-                        <div class="service-info">
-                            <h4>Умный роутер</h4>
-                            <p>Настройте один раз и забудьте о переключателях. Наша интеллектуальная маршрутизация пускает через "Блокпост" только заблокированные сайты, оставляя доступ к локальным сервисам (например, банкам или Госуслугам) прямым и быстрым.</p>
-                        </div>
+                <article class="feature rev">
+                    <div class="feature-img">
+                        <img src="img/cinema.jpg" alt="Зал кинотеатра">
                     </div>
-                    
-                    <div class="service-item">
-                        <div class="service-icon">👑</div>
-                        <div class="service-info">
-                            <h4>VIP-сервер под ключ</h4>
-                            <p>Выделенный сервер со статическим IP-адресом только для вас. Идеальное решение для систем с жесткими фильтрами безопасности (например, для работы с <b>Claude</b> или доступа к закрытой корпоративной инфраструктуре).</p>
-                        </div>
+                    <div class="feature-body">
+                        <h2>Приватный онлайн-кинотеатр</h2>
+                        <p>Абсолютно весь контент — фильмы и сериалы — без назойливой рекламы. Смотрите в браузере или в приложении на Android.</p>
+                        <a href="https://blockpost.site/kinopromo/" class="btn">Открыть кинотеатр</a>
                     </div>
-                </div>
+                </article>
+
+                <article class="feature">
+                    <div class="feature-img">
+                        <img src="img/router.jpg" alt="Умный Wi-Fi роутер Блокпост">
+                    </div>
+                    <div class="feature-body">
+                        <h2>Умный Wi-Fi роутер</h2>
+                        <p>Сам решает, что пустить через VPS-серверы: только нерабочие сайты. Остальное — напрямую, на полной скорости.</p>
+                        <a href="https://blockpost.site/routers/" class="btn">Посмотреть роутер</a>
+                    </div>
+                </article>
             </section>
         </main>
 
@@ -453,76 +378,6 @@
             <p>&copy; 2026 Блокпост. Все права защищены. Система беспрепятственного доступа нового поколения.</p>
         </footer>
     </div>
-
-    <!-- Video Instruction Modal -->
-    <div class="video-modal-overlay" id="videoModal" onclick="closeVideoModalOnOverlay(event)">
-        <div class="video-modal-content">
-            <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Закрыть">&times;</button>
-            <div class="video-wrap" id="videoWrap">
-                <!-- Видео Google Drive подставляется скриптом при открытии окна -->
-            </div>
-            <p class="video-fallback">
-                Видео не запустилось?
-                <a id="videoDirectLink" href="https://vkvideo.ru/video-239385546_456239017?list=ln-C4e0mEHkyP7ZLMT27X" target="_blank" rel="noopener">Открыть в VK Видео</a>
-            </p>
-        </div>
-    </div>
-
-    <script>
-        // VK Видео. Если ролик перезальют — меняй только этот адрес
-        // (взять его в VK: Поделиться → Экспортировать).
-        const VIDEO_EMBED_URL = 'https://vkvideo.ru/video_ext.php?oid=-239385546&id=456239017&hash=d29c731812ebdb2c';
-        const VIDEO_PAGE_URL = 'https://vkvideo.ru/video-239385546_456239017?list=ln-C4e0mEHkyP7ZLMT27X';
-
-        document.getElementById('videoDirectLink').href = VIDEO_PAGE_URL;
-
-        function openVideoModal() {
-            const modal = document.getElementById('videoModal');
-            const wrap = document.getElementById('videoWrap');
-
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-
-            // Заставляем браузер посчитать размеры контейнера до вставки iframe.
-            // Иначе плеер иногда инициализируется в 0×0 и остаётся чёрным.
-            void wrap.offsetHeight;
-
-            // iframe создаётся заново при каждом открытии. Это надёжнее, чем
-            // переиспользовать один и тот же элемент и менять ему src.
-            wrap.innerHTML = '';
-            const frame = document.createElement('iframe');
-            frame.id = 'vkVideoFrame';
-            frame.title = 'Видеоинструкция';
-            frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write');
-            frame.setAttribute('allowfullscreen', '');
-            frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-            frame.src = VIDEO_EMBED_URL;
-            wrap.appendChild(frame);
-        }
-
-        function closeVideoModal() {
-            const modal = document.getElementById('videoModal');
-            if (!modal.classList.contains('active')) return;
-
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-
-            // Убираем iframe целиком: src = '' заставлял браузер грузить
-            // внутрь фрейма саму страницу (рекурсивная загрузка).
-            const frame = document.getElementById('vkVideoFrame');
-            if (frame) frame.remove();
-        }
-
-        function closeVideoModalOnOverlay(event) {
-            if (event.target.id === 'videoModal') {
-                closeVideoModal();
-            }
-        }
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeVideoModal();
-        });
-    </script>
 
 </body>
 </html>

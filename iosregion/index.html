@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как поменять регион в App Store — Блокпост</title>
+    <meta name="description" content="Пошаговая инструкция: как сменить регион в App Store на iPhone — в текущем Apple ID или через новый аккаунт. Со скриншотами и подсказками.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 22px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            margin-right: auto;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-color);
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: border-color 0.25s ease, color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .nav a:hover {
+            border-color: var(--primary-color);
+            color: #93c5fd;
+        }
+
+        .nav a.nav-accent {
+            border-color: rgba(96, 165, 250, 0.45);
+            color: #60a5fa;
+        }
+
+        .tg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            line-height: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-lg {
+            font-size: 18px;
+            padding: 15px 36px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0 0;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .breadcrumb a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 50px 0 40px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.12);
+            color: #60a5fa;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 7px 16px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: var(--text-muted);
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        /* Prep */
+        .prep {
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 22px;
+            padding: 30px 34px;
+            margin-bottom: 70px;
+        }
+
+        .prep h2 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .prep > p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 22px;
+        }
+
+        .prep-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .prep-card {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+
+        .prep-card .ico {
+            font-size: 24px;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .prep-card h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .prep-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        /* Method */
+        .method {
+            margin-bottom: 70px;
+        }
+
+        .method-head {
+            margin-bottom: 10px;
+        }
+
+        .method-head h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .method-head p {
+            color: var(--text-muted);
+            font-size: 17px;
+            max-width: 760px;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 1fr 640px;
+            gap: 34px;
+            align-items: center;
+            padding: 28px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .step:last-of-type {
+            border-bottom: none;
+        }
+
+        .step-info {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.12);
+            color: #60a5fa;
+            font-weight: 700;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-info h3 {
+            font-size: 21px;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .step-info p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .step-info .path {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
+        .step-shot {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 8px;
+        }
+
+        .step-shot img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .note {
+            margin-top: 18px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 14px;
+            padding: 16px 20px;
+            font-size: 15px;
+            color: #e2e8f0;
+        }
+
+        .note b {
+            color: #fff;
+        }
+
+        /* Choose */
+        .choose {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-bottom: 70px;
+        }
+
+        .choose-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 26px 28px;
+        }
+
+        .choose-card h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .choose-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .choose-card li {
+            font-size: 16px;
+            color: var(--text-muted);
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .choose-card li.plus::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .choose-card li.minus::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #f59e0b;
+            font-weight: 700;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            background: radial-gradient(120% 140% at 50% 0%, rgba(59, 130, 246, 0.2), rgba(30, 41, 59, 0.5) 65%);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 24px;
+            padding: 44px 30px;
+            margin-bottom: 70px;
+        }
+
+        .cta h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .cta p {
+            color: var(--text-muted);
+            font-size: 17px;
+            margin-bottom: 24px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1000px) {
+            .step {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .step-shot {
+                order: 2;
+            }
+
+            .prep-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .choose {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: row;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .nav {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .nav a {
+                font-size: 14px;
+                padding: 9px 10px;
+                text-align: center;
+            }
+
+            .hero h1 { font-size: 30px; }
+            .hero p { font-size: 17px; }
+            .prep { padding: 24px 20px; }
+            .method-head h2 { font-size: 25px; }
+            .step-info h3 { font-size: 19px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <a href="https://blockpost.site/" class="logo">
+                <span class="logo-icon"></span>
+                Блокпост
+            </a>
+
+            <a href="https://t.me/blockpostobhod" class="tg" target="_blank" rel="noopener" aria-label="Telegram">
+                <svg width="36" height="36" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="tg-grad" x1="0.667" y1="0.164" x2="0.417" y2="0.75">
+                            <stop offset="0" stop-color="#37aee2"/>
+                            <stop offset="1" stop-color="#1e96c8"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="120" cy="120" r="120" fill="url(#tg-grad)"/>
+                    <path fill="#c8daea" d="M98,175c-3.888,0-3.227-1.468-4.568-5.17L82,132.207 175,74"/>
+                    <path fill="#a9c9dd" d="M98,175c3,0,4.325-1.372,6-3l16-15.558-19.958-12.035"/>
+                    <path fill="#fff" d="M100.04,144.41l48.36,35.729c5.519,3.045,9.501,1.468,10.877,-5.123l19.664,-92.626c2.016,-8.07,-3.08,-11.719,-8.364,-9.317l-115.59,44.571c-7.89,3.165,-7.843,7.567,-1.438,9.523l29.663,9.259l68.673,-43.325c3.242,-1.966,6.218,-0.91,3.776,1.258"/>
+                </svg>
+            </a>
+
+            <nav class="nav">
+                <a href="https://blockpost.site/kinopromo/">Кинотеатр</a>
+                <a href="https://blockpost.site/routers/">Умный Wi-Fi роутер</a>
+                <a href="https://blockpost.site/instructions/">Советы</a>
+                <a href="https://cabinet.blockpost.site" class="nav-accent">Личный кабинет</a>
+            </nav>
+        </header>
+
+        <main>
+            <p class="breadcrumb"><a href="https://blockpost.site/">Главная</a> &nbsp;/&nbsp; <a href="https://blockpost.site/instructions/">Советы</a> &nbsp;/&nbsp; Регион App Store</p>
+
+            <section class="hero">
+                <span class="eyebrow">Инструкция</span>
+                <h1>Как поменять регион в App Store</h1>
+                <p>Некоторые приложения убрали из российского App Store, но их можно скачать, если сменить страну аккаунта. Показываем два способа — по шагам и со скриншотами.</p>
+            </section>
+
+            <section class="prep">
+                <h2>Сначала подготовьтесь</h2>
+                <p>Без этих трёх шагов iPhone не даст сменить регион.</p>
+                <div class="prep-grid">
+                    <div class="prep-card">
+                        <div class="ico">🧾</div>
+                        <h3>Подписки</h3>
+                        <p>Отмените активные: Настройки → имя → «Подписки». Иногда регион меняется и с ними — попробуйте сначала так.</p>
+                    </div>
+                    <div class="prep-card">
+                        <div class="ico">👨‍👩‍👧</div>
+                        <h3>Семейный доступ</h3>
+                        <p>Выключите его: Настройки → имя → «Семейный доступ» → «Прекратить семейный доступ».</p>
+                    </div>
+                    <div class="prep-card">
+                        <div class="ico">💳</div>
+                        <h3>Баланс Apple ID</h3>
+                        <p>Должен быть ровно 0 ₽. Потратьте остаток или попросите поддержку Apple обнулить счёт.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="method">
+                <div class="method-head">
+                    <h2>Способ 1. Сменить регион в текущем аккаунте</h2>
+                    <p>Подходит, если готовы полностью перейти на зарубежный магазин и не боитесь потерять часть покупок.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-info">
+                        <div class="step-num">1</div>
+                        <div>
+                            <h3>Откройте «Настройки» и нажмите на своё имя</h3>
+                            <p>Это самый верх экрана настроек. Система может попросить пароль или Face ID.</p>
+                        </div>
+                    </div>
+                    <div class="step-shot">
+                        <img src="img/region-na-iphone-uchetnaya-zapis.webp" alt="Экран настроек iPhone с открытым разделом учетной записи">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-info">
+                        <div class="step-num">2</div>
+                        <div>
+                            <h3>Зайдите в <span class="path">Контент и покупки</span> → <span class="path">Просмотреть</span> → <span class="path">Страна/регион</span></h3>
+                            <p>Выберите страну из списка — например, США, Турцию или Казахстан.</p>
+                        </div>
+                    </div>
+                    <div class="step-shot">
+                        <img src="img/region-na-iphone-poisk-strany.webp" alt="Выбор страны и региона в настройках Apple ID">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-info">
+                        <div class="step-num">3</div>
+                        <div>
+                            <h3>Примите условия</h3>
+                            <p>Нажмите «Продолжить», затем «Принять» — это стандартное положение о сервисах Apple.</p>
+                        </div>
+                    </div>
+                    <div class="step-shot">
+                        <img src="img/region-na-iphone-prinyat-uslovija.webp" alt="Экран принятия условий Apple">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-info">
+                        <div class="step-num">4</div>
+                        <div>
+                            <h3>Укажите оплату и адрес</h3>
+                            <p>Если страна позволяет — выберите «Нет». Адрес можно указать любой, но лучше с реальным индексом.</p>
+                        </div>
+                    </div>
+                    <div class="step-shot">
+                        <img src="img/region-na-iphone-adres-sposob-oplaty.webp" alt="Ввод способа оплаты и адреса при смене региона">
+                    </div>
+                </div>
+
+                <div class="note">
+                    <b>Что изменится:</b> приложения останутся на телефоне, но обновляться будут только те, что есть в новом магазине. Российские карты перестанут работать, а подписки придётся оформлять заново.
+                </div>
+            </section>
+
+            <section class="method">
+                <div class="method-head">
+                    <h2>Способ 2. Создать новый Apple ID</h2>
+                    <p>Безопаснее: основной аккаунт, покупки и подписки остаются как были. Второй аккаунт нужен только для загрузки приложений.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-info">
+                        <div class="step-num">1</div>
+                        <div>
+                            <h3>Выйдите из основного аккаунта</h3>
+                            <p>Настройки → имя → прокрутите вниз → «Выйти». При выходе предложат сохранить данные — согласитесь, если пользуетесь iCloud.</p>
+                        </div>
+                    </div>
+                    <div class="step-shot">
+                        <img src="img/region-na-iphone-sohranit-dannye.webp" alt="Сохранение данных при выходе из Apple ID">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-info">
+                        <div class="step-num">2</div>
+                        <div>
+                            <h3>Выберите «Нет Аккаунта Apple»</h3>
+                            <p>Так вы начнёте создание новой учётной записи. Введите имя, дату рождения и новую почту.</p>
+                        </div>
+                    </div>
+                    <div class="step-shot">
+                        <img src="img/region-na-iphone-akkaunt-apple-id.webp" alt="Создание новой учетной записи Apple">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-info">
+                        <div class="step-num">3</div>
+                        <div>
+                            <h3>Придумайте пароль и подтвердите номер</h3>
+                            <p>Пароль лучше сложный. Номер телефона подтверждается кодом из SMS.</p>
+                        </div>
+                    </div>
+                    <div class="step-shot">
+                        <img src="img/region-na-iphone-noviy-email.webp" alt="Ввод почты для нового Apple ID">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-info">
+                        <div class="step-num">4</div>
+                        <div>
+                            <h3>Подтвердите почту кодом</h3>
+                            <p>Нажмите «Подтвердить email», введите код из письма — и аккаунт готов.</p>
+                        </div>
+                    </div>
+                    <div class="step-shot">
+                        <img src="img/region-na-iphone-podtverdit-email-kod.webp" alt="Подтверждение почты кодом">
+                    </div>
+                </div>
+
+                <div class="note">
+                    <b>Осталось сменить страну</b> — так же, как в способе 1: Настройки → имя → «Страна/регион». Оплачивать покупки можно только картой страны, которую выбрали.
+                </div>
+            </section>
+
+            <section class="choose">
+                <div class="choose-card">
+                    <h3>Сменить регион в текущем аккаунте</h3>
+                    <ul>
+                        <li class="plus">Один аккаунт — не нужно переключаться</li>
+                        <li class="plus">Приложения обновляются сами</li>
+                        <li class="minus">Часть покупок и подписок может пропасть</li>
+                        <li class="minus">Российские карты перестанут работать</li>
+                    </ul>
+                </div>
+                <div class="choose-card">
+                    <h3>Создать новый Apple ID</h3>
+                    <ul>
+                        <li class="plus">Основной аккаунт остаётся нетронутым</li>
+                        <li class="plus">Подписки и покупки сохраняются</li>
+                        <li class="minus">Придётся вручную переключаться между аккаунтами</li>
+                        <li class="minus">Оплата — только картой нужной страны</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="cta">
+                <h2>Не получилось сменить регион?</h2>
+                <p>Напишите нам — подскажем, что именно блокирует смену, и поможем с настройкой.</p>
+                <a href="https://t.me/blockpostsupport" class="btn btn-lg" target="_blank" rel="noopener">Написать в поддержку</a>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Блокпост. Все права защищены. Система беспрепятственного доступа нового поколения.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
